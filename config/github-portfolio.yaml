@@ -1,7 +1,9 @@
-schema_version: 1
-snapshot_date: "2026-08-06"
-owner: cvsz
-catalog_scope: public-repositories-visible-to-connected-github-account
+schema_version: 2
+snapshot_date: "2026-12-25"
+catalog_scope: public-repositories-visible-to-connected-github-accounts
+owners:
+  - cvsz
+  - ZeaZDev
 governance_repository: cvsz/zeaz-meta
 primary_platform_repository: cvsz/z-platform
 privacy:
@@ -24,112 +26,658 @@ lifecycle_states:
   - reference
   - maintenance
   - archive-review
+catalog_count: 86
+# Lifecycle and roles are proposals, actual_archived and fork are observed GitHub metadata.
+# Schema v2 uses full owner/name keys rather than ambiguous bare names.
 repositories:
-  governance:
-    - name: zeaz-meta
-      role: portfolio-governance-and-architecture-control-plane
-  core:
-    - name: z-platform
-      role: primary-platform-monorepo
-    - name: zdash
-      role: governed-dashboard-product
-      integration: z-platform:apps/zdash
-  active:
-    ai-coding-and-agents:
-      - zai-coder
-      - aicoder
-      - zcodex
-      - zc
-      - codex-universal
-      - agent-harness-generator
-      - zagents-generator
-      - git-env-manager
-      - GPTxCODEX-CONFIG
-      - zsp-aitool
-    content-and-media:
-      - zytgen
-      - zveo
-      - zsticker
-      - aioci-content-summary
-    commerce:
-      - tiktok-shop-sdk
-      - tiktok-shop-bot
-      - tiktokshop-php
-    messaging:
-      - zLinebot
-      - zLinebot-automos
-      - zlttbots
-      - zttlbots
-    learning-and-workspace:
-      - zAcademy
-      - learnship
-      - my-virtual-office
-    wallet-and-identity-adjacent:
-      - zwallet
-      - zypto
-      - zvath
-    operations-and-security:
-      - zSafeGuard
-      - zgitcp
-      - livescan
-      - SECGenerator
-  incubating:
-    - ZeaZDev-Omega
-    - ABTPi18n
-    - openapi-builder
-    - ztsaff
-    - zGaming
-    - zspin
-    - zcino
-    - zeye
-    - zkbtrader
-    - OmegaQuant
-  reference:
-    - open-webui
-    - vscode
-    - ComfyUI
-    - opencode
-    - one-api
-    - adk-python
-    - python-docs-samples
-    - nodejs-docs-samples
-    - golang-samples
-    - cloud-code-custom-samples-example
-    - awesome-copilot
-    - everything-claude-code
-    - everything-gemini-code
-    - free-claude-code
-  archive-review:
-    traccar-family:
-      - traccar
-      - traccar-web
-      - traccar-web-1
-      - traccar-manager-android
-      - traccar-client-android
-      - traccar-client-ios
-      - traccar-manager-ios
-      - TraccarInstaller
-    clipbucket-family:
-      - clipbucket
-      - clipbucketv3
-    ragnarok-and-game-server-family:
-      - rathena
-      - openkore
-      - NEMO
-      - FluxCP
-      - CORA
-    historical-and-imported-code:
-      - THGirlclock
-      - phonegap-plugins
-      - passport-reader
-      - mssql-jdbc
-      - adminer
-      - Mirai-Source-Code
-      - rs-csv-importer
-      - class.truewallet.php
-      - vesta
-      - cars-for-sale-php-website
-      - wowza-server
+  - repository: "cvsz/ABTPi18n"
+    lifecycle: incubating
+    workstream: payments
+    role: "Trading-oriented localization/tooling; clarify scope"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/adk-python"
+    lifecycle: reference
+    workstream: upstream-ai-tooling
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "google/adk-python"
+    default_branch: "main"
+  - repository: "cvsz/adminer"
+    lifecycle: reference
+    workstream: upstream-other
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "vrana/adminer"
+    default_branch: "master"
+  - repository: "cvsz/agent-harness-generator"
+    lifecycle: reference
+    workstream: upstream-ai-tooling
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "ruvnet/metaharness"
+    default_branch: "main"
+  - repository: "cvsz/aicoder"
+    lifecycle: active
+    workstream: developer-tooling
+    role: "Provider-specific AI CLI and SDK integration; compare overlaps"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/aioci-content-summary"
+    lifecycle: reference
+    workstream: upstream-examples
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "oracle-devrel/oci-content-summary"
+    default_branch: "main"
+  - repository: "cvsz/autodj"
+    lifecycle: active
+    workstream: media
+    role: "DJ automation application"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/awesome-copilot"
+    lifecycle: reference
+    workstream: upstream-ai-tooling
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "github/awesome-copilot"
+    default_branch: "main"
+  - repository: "cvsz/build-hours"
+    lifecycle: reference
+    workstream: upstream-ai-tooling
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "openai/build-hours"
+    default_branch: "main"
+  - repository: "cvsz/cars-for-sale-php-website"
+    lifecycle: reference
+    workstream: upstream-other
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "saku-xyz/cars-for-sale-php-website"
+    default_branch: "master"
+  - repository: "cvsz/cfc-bot-manager"
+    lifecycle: active
+    workstream: communication
+    role: "Camfrog bot manager; separate control responsibilities"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/clipbucket"
+    lifecycle: archive-review
+    workstream: historical-media
+    role: "Historical archived repository; preserve history and attribution"
+    actual_archived: true
+    fork: true
+    upstream: "arslancb/clipbucket"
+    default_branch: "master"
+  - repository: "cvsz/clipbucketv3"
+    lifecycle: archive-review
+    workstream: historical-media
+    role: "Historical archived repository; preserve history and attribution"
+    actual_archived: true
+    fork: true
+    upstream: "arslancb/clipbucketv3"
+    default_branch: "master"
+  - repository: "cvsz/cloud-code-custom-samples-example"
+    lifecycle: reference
+    workstream: upstream-examples
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "GoogleCloudPlatform/cloud-code-custom-samples-example"
+    default_branch: "main"
+  - repository: "cvsz/codex-universal"
+    lifecycle: reference
+    workstream: upstream-ai-tooling
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "openai/codex-universal"
+    default_branch: "main"
+  - repository: "cvsz/ComfyUI"
+    lifecycle: reference
+    workstream: upstream-ai-tooling
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "Comfy-Org/ComfyUI"
+    default_branch: "master"
+  - repository: "cvsz/CORA"
+    lifecycle: archive-review
+    workstream: historical-game
+    role: "Historical archived repository; preserve history and attribution"
+    actual_archived: true
+    fork: true
+    upstream: "takari1994/CORA"
+    default_branch: "master"
+  - repository: "cvsz/everything-claude-code"
+    lifecycle: reference
+    workstream: upstream-ai-tooling
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "affaan-m/ECC"
+    default_branch: "main"
+  - repository: "cvsz/everything-gemini-code"
+    lifecycle: reference
+    workstream: upstream-ai-tooling
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "Jamkris/everything-gemini-code"
+    default_branch: "main"
+  - repository: "cvsz/FluxCP"
+    lifecycle: archive-review
+    workstream: historical-game
+    role: "Historical archived repository; preserve history and attribution"
+    actual_archived: true
+    fork: true
+    upstream: "rathena/FluxCP"
+    default_branch: "master"
+  - repository: "cvsz/free-claude-code"
+    lifecycle: reference
+    workstream: upstream-ai-tooling
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "Alishahryar1/free-claude-code"
+    default_branch: "main"
+  - repository: "cvsz/git-env-manager"
+    lifecycle: reference
+    workstream: upstream-ai-tooling
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "Jamkris/git-env-manager"
+    default_branch: "main"
+  - repository: "cvsz/golang-samples"
+    lifecycle: reference
+    workstream: upstream-examples
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "GoogleCloudPlatform/golang-samples"
+    default_branch: "main"
+  - repository: "cvsz/GPTxCODEX-CONFIG"
+    lifecycle: incubating
+    workstream: developer-tooling
+    role: "Configuration bundle; review scope and licensing"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/livescan"
+    lifecycle: incubating
+    workstream: unclassified
+    role: "Purpose and legitimate scope review required"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/mssql-jdbc"
+    lifecycle: reference
+    workstream: upstream-other
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "microsoft/mssql-jdbc"
+    default_branch: "master"
+  - repository: "cvsz/NEMO"
+    lifecycle: archive-review
+    workstream: historical-game
+    role: "Historical archived repository; preserve history and attribution"
+    actual_archived: true
+    fork: true
+    upstream: "Neo-Mind/NEMO"
+    default_branch: "pre_3p0"
+  - repository: "cvsz/nodejs-docs-samples"
+    lifecycle: reference
+    workstream: upstream-examples
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "GoogleCloudPlatform/nodejs-docs-samples"
+    default_branch: "main"
+  - repository: "cvsz/one-api"
+    lifecycle: reference
+    workstream: upstream-ai-tooling
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "shenald-dev/one-api"
+    default_branch: "master"
+  - repository: "cvsz/open-webui"
+    lifecycle: reference
+    workstream: upstream-ai-tooling
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "open-webui/open-webui"
+    default_branch: "main"
+  - repository: "cvsz/openapi-builder"
+    lifecycle: incubating
+    workstream: developer-tooling
+    role: "OpenAPI builder; confirm supported contract"
+    actual_archived: false
+    fork: false
+    default_branch: "master"
+  - repository: "cvsz/opencode"
+    lifecycle: reference
+    workstream: upstream-ai-tooling
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "anomalyco/opencode"
+    default_branch: "dev"
+  - repository: "cvsz/openkore"
+    lifecycle: archive-review
+    workstream: historical-game
+    role: "Historical archived repository; preserve history and attribution"
+    actual_archived: true
+    fork: true
+    upstream: "OpenKore/openkore"
+    default_branch: "master"
+  - repository: "cvsz/phonegap-plugins"
+    lifecycle: reference
+    workstream: upstream-other
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "purplecabbage/phonegap-plugins"
+    default_branch: "master"
+  - repository: "cvsz/python-docs-samples"
+    lifecycle: reference
+    workstream: upstream-examples
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "GoogleCloudPlatform/python-docs-samples"
+    default_branch: "main"
+  - repository: "cvsz/rathena"
+    lifecycle: archive-review
+    workstream: historical-game
+    role: "Historical archived repository; preserve history and attribution"
+    actual_archived: true
+    fork: true
+    upstream: "rathena/rathena"
+    default_branch: "master"
+  - repository: "cvsz/rs-csv-importer"
+    lifecycle: reference
+    workstream: upstream-other
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "hissy/rs-csv-importer"
+    default_branch: "master"
+  - repository: "cvsz/SECGenerator"
+    lifecycle: active
+    workstream: developer-tooling
+    role: "Developer utility toolkit; review security boundaries"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/tiktok-shop-sdk"
+    lifecycle: reference
+    workstream: upstream-commerce
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "hsib19/tiktok-shop-sdk"
+    default_branch: "main"
+  - repository: "cvsz/tiktokshop-php"
+    lifecycle: reference
+    workstream: upstream-commerce
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "EcomPHP/tiktokshop-php"
+    default_branch: "master"
+  - repository: "cvsz/traccar"
+    lifecycle: archive-review
+    workstream: historical-traccar
+    role: "Historical archived repository; preserve history and attribution"
+    actual_archived: true
+    fork: true
+    upstream: "traccar/traccar"
+    default_branch: "master"
+  - repository: "cvsz/traccar-client-android"
+    lifecycle: archive-review
+    workstream: historical-traccar
+    role: "Historical archived repository; preserve history and attribution"
+    actual_archived: true
+    fork: true
+    upstream: "traccar/traccar-client-android"
+    default_branch: "master"
+  - repository: "cvsz/traccar-client-ios"
+    lifecycle: archive-review
+    workstream: historical-traccar
+    role: "Historical archived repository; preserve history and attribution"
+    actual_archived: true
+    fork: true
+    upstream: "traccar/traccar-client-ios"
+    default_branch: "master"
+  - repository: "cvsz/traccar-manager-android"
+    lifecycle: archive-review
+    workstream: historical-traccar
+    role: "Historical archived repository; preserve history and attribution"
+    actual_archived: true
+    fork: true
+    upstream: "traccar/traccar-manager-android"
+    default_branch: "master"
+  - repository: "cvsz/traccar-manager-ios"
+    lifecycle: archive-review
+    workstream: historical-traccar
+    role: "Historical archived repository; preserve history and attribution"
+    actual_archived: true
+    fork: true
+    upstream: "traccar/traccar-manager-ios"
+    default_branch: "master"
+  - repository: "cvsz/traccar-web"
+    lifecycle: archive-review
+    workstream: historical-traccar
+    role: "Historical archived repository; preserve history and attribution"
+    actual_archived: true
+    fork: true
+    upstream: "traccar/traccar-web"
+    default_branch: "master"
+  - repository: "cvsz/traccar-web-1"
+    lifecycle: archive-review
+    workstream: historical-traccar
+    role: "Historical archived repository; preserve history and attribution"
+    actual_archived: true
+    fork: true
+    upstream: "vitalidze/traccar-web"
+    default_branch: "dev"
+  - repository: "cvsz/TraccarInstaller"
+    lifecycle: archive-review
+    workstream: historical-traccar
+    role: "Historical archived repository; preserve history and attribution"
+    actual_archived: true
+    fork: false
+    default_branch: "master"
+  - repository: "cvsz/vesta"
+    lifecycle: reference
+    workstream: upstream-other
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "outroll/vesta"
+    default_branch: "master"
+  - repository: "cvsz/vscode"
+    lifecycle: reference
+    workstream: upstream-ai-tooling
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "microsoft/vscode"
+    default_branch: "main"
+  - repository: "cvsz/z-platform"
+    lifecycle: core
+    workstream: platform
+    role: "Primary integration platform; shared contracts and application boundaries"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/zagents-generator"
+    lifecycle: active
+    workstream: developer-tooling
+    role: "Agent scaffolding CLI, library, and Studio"
+    actual_archived: false
+    fork: false
+    default_branch: "master"
+  - repository: "cvsz/zai-coder"
+    lifecycle: active
+    workstream: developer-tooling
+    role: "Local-first enterprise agent operations plane; compare overlaps"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/zbugs"
+    lifecycle: incubating
+    workstream: commerce
+    role: "Commerce discovery/documentation foundation; no functioning production storefront verified"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/zc"
+    lifecycle: active
+    workstream: developer-tooling
+    role: "Earlier zcoder API/distribution and legacy route compatibility; migration review"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/zchat"
+    lifecycle: active
+    workstream: communication
+    role: "Camfrog standalone applications and control server"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/zcoder"
+    lifecycle: active
+    workstream: developer-tooling
+    role: "Standalone AI coding product; integrate over versioned contracts, not wholesale merge"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/zcodex"
+    lifecycle: active
+    workstream: developer-tooling
+    role: "Codex CLI Ubuntu bootstrapper"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/zdash"
+    lifecycle: core
+    workstream: platform
+    role: "Governed AI operations dashboard; pinned submodule in z-platform"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/zeaz"
+    lifecycle: active
+    workstream: commerce
+    role: "MooPiew restaurant commerce per README; reconcile repository description"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/zeaz-meta"
+    lifecycle: governance
+    workstream: governance
+    role: "Portfolio policy, audit, and lifecycle control plane"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/zeazchain"
+    lifecycle: incubating
+    workstream: payments
+    role: "Multi-platform fintech concept; review boundaries"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/zeazdev"
+    lifecycle: incubating
+    workstream: governance
+    role: "Repository purpose/profile review; avoid duplicate governance"
+    actual_archived: false
+    fork: false
+    default_branch: "branch"
+  - repository: "cvsz/zgitcp"
+    lifecycle: active
+    workstream: developer-tooling
+    role: "Git control panel"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/zgpu"
+    lifecycle: incubating
+    workstream: ai-runtime
+    role: "GPU architecture research/prototype; verify maturity"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/zos"
+    lifecycle: active
+    workstream: security-operations
+    role: "MikroTik installer tooling"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/zpay"
+    lifecycle: incubating
+    workstream: payments
+    role: "Wallet-branded application; README is generic, clarify contract before integration"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/zpilot"
+    lifecycle: incubating
+    workstream: developer-tooling
+    role: "README describes template foundation, metadata suggests orchestration; reconcile"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/zSafeGuard"
+    lifecycle: incubating
+    workstream: security-operations
+    role: "Mobile security concept; clarify support"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/zsp-aitool"
+    lifecycle: active
+    workstream: commerce
+    role: "Shopee Affiliate content and commerce application"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/zspin"
+    lifecycle: incubating
+    workstream: unclassified
+    role: "Purpose unconfirmed"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/ztsaff"
+    lifecycle: incubating
+    workstream: commerce
+    role: "Affiliate advertising tool; review account boundaries"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/zttato-platform"
+    lifecycle: active
+    workstream: commerce
+    role: "Creator platform"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/zwallet"
+    lifecycle: active
+    workstream: payments
+    role: "Wallet/payment product, security and visibility review required"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "cvsz/zworkforce"
+    lifecycle: core
+    workstream: ai-runtime
+    role: "Enterprise workforce control plane and workflow orchestration (proposed core)"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "ZeaZDev/.github"
+    lifecycle: governance
+    workstream: governance
+    role: "Organization profile and repository standards"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "ZeaZDev/iOS-Reverse-Tools"
+    lifecycle: reference
+    workstream: upstream-other
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "wilddylan/iOS-Reverse-Tools"
+    default_branch: "master"
+  - repository: "ZeaZDev/Microsoft-Activation-Scripts"
+    lifecycle: reference
+    workstream: upstream-other
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "massgravel/Microsoft-Activation-Scripts"
+    default_branch: "master"
+  - repository: "ZeaZDev/opencode"
+    lifecycle: reference
+    workstream: upstream-ai-tooling
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "anomalyco/opencode"
+    default_branch: "dev"
+  - repository: "ZeaZDev/qwendbc"
+    lifecycle: incubating
+    workstream: communication
+    role: "Secure AI chatbot candidate; privacy and security review"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "ZeaZDev/vscode"
+    lifecycle: reference
+    workstream: upstream-ai-tooling
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "microsoft/vscode"
+    default_branch: "main"
+  - repository: "ZeaZDev/z-platform"
+    lifecycle: reference
+    workstream: upstream-other
+    role: "External/organization fork; validate local divergence and upstream license"
+    actual_archived: false
+    fork: true
+    upstream: "cvsz/z-platform"
+    default_branch: "main"
+  - repository: "ZeaZDev/ZeaClicker"
+    lifecycle: incubating
+    workstream: automation
+    role: "Android automation candidate; confirm purpose"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "ZeaZDev/ZeaZDev-Omega"
+    lifecycle: incubating
+    workstream: payments
+    role: "Omega product candidate; review actual capabilities"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "ZeaZDev/zeazdev-repo"
+    lifecycle: incubating
+    workstream: governance
+    role: "Blueprint candidate; compare governance scope"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
+  - repository: "ZeaZDev/zeaztools"
+    lifecycle: archive-review
+    workstream: governance
+    role: "Empty metadata candidate; no deletion authorization"
+    actual_archived: false
+    fork: false
+    default_branch: "main"
 classification_rules:
   default_for_unknown_owned_product: incubating
   default_for_upstream_copy_or_sample: reference

@@ -1,143 +1,67 @@
 # GitHub Portfolio Cleanup Backlog
 
-Tracking epic: #16
+Tracking epic: [#16](https://github.com/cvsz/zeaz-meta/issues/16)
+
+Snapshot date: 2026-12-25
 
 ## Guardrails
 
-- Do not delete, archive, transfer, rename, or change visibility through this backlog.
-- Public documents must not reveal private repository names or metadata.
-- Apply changes in small reviewed batches with evidence and rollback notes.
-- Repositories classified as `archive-review` remain active until explicitly approved otherwise.
+- ไม่ทำ archive, rename, transfer, delete หรือ visibility change จาก backlog โดยอัตโนมัติ; separate repository-specific owner approval, verified backup และ post-action evidence.
+- ไม่เปิดเผย repository ที่ไม่เป็นสาธารณะหรือ operational metadata ใน public inventory.
+- ดำเนินการเป็น signed PR ทีละ vertical slice พร้อม independent review, exact-head CI และ rollback notes.
+- Lifecycle เป็น proposal ไม่ใช่สถานะ readiness/authorization และไม่ใช้ fork/size 0 เป็นหลักฐาน deletion.
 
-## Phase 0 — Establish the control plane
+## สถานะงานเดิมที่ตรวจพบ
 
-- [x] Select `zeaz-meta` as the governance repository.
-- [x] Define lifecycle states and approval boundaries.
-- [x] Publish an initial public portfolio map.
-- [x] Add a machine-readable public catalog.
-- [ ] Add an automated inventory refresh that produces a pull request rather than mutating repositories directly.
-- [ ] Add schema validation for `config/github-portfolio.yaml`.
+| Workstream | Status ณ snapshot | Next acceptance gate |
+|---|---|---|
+| Epic [#16](https://github.com/cvsz/zeaz-meta/issues/16) | Open; governance baseline และ initial catalog เคยทำแล้ว | Review catalog ที่ refresh นี้และ private evidence; ปิดเมื่อ child tasks ผ่านจริง |
+| [#19](https://github.com/cvsz/zeaz-meta/issues/19) preserve-first cleanup | Open; last recorded audit 2026-08-06 completed-with-blockers, package inventory unavailable; ไม่พบหลักฐาน deletion จาก run นั้น | Read-only audit ที่ครบ scope/repository/package inventory, mirror backup และ SHA-256; separate approval |
+| [#20](https://github.com/cvsz/zeaz-meta/issues/20) AI coding capability consolidation | Open | Feature/runtime/package compatibility matrix; declared source-of-truth, migration PR, native tests |
+| [#21](https://github.com/cvsz/zeaz-meta/issues/21) social/automation boundaries | Open | Private feature inventory, credentials/tenant/webhook boundaries, maintainers, end-to-end validation |
+| [#22](https://github.com/cvsz/zeaz-meta/issues/22) platform migration | Open | Compare remaining capabilities, consumers, rollback; preserve historical source |
+| [#23](https://github.com/cvsz/zeaz-meta/issues/23) wallet/payment/identity | Open | Security threat model, signing/ledger, consumer compatibility, synthetic tests only |
+| [#24](https://github.com/cvsz/zeaz-meta/issues/24) validation-gated upgrades | Open | Independent exact-head CI for supported upgrades; unchanged/blocked outcome evidence for all others |
 
-## Phase 1 — Strategic repository baseline
+## Phase 0 — Inventory and governance
 
-Priority repositories: `zeaz-meta`, `z-platform`, `zdash`, `zai-coder`, `aicoder`, `zcodex`, `zc`, and `zytgen`.
+- [x] Existing `cvsz/zeaz-meta` governance and `ZeaZDev/.github` organization standards identified.
+- [x] Existing public lifecycle/policy and cleanup epic identified.
+- [ ] Review/merge refreshed snapshot of 86 public repositories in `docs/github/portfolio.md` and schema-v2 `config/github-portfolio.yaml`. Scope is only visible public inventory.
+- [ ] Confirm independent private inventory evidence is kept privately; no publication of nonpublic metadata.
+- [ ] Add automated inventory refresh as PR (never mutate repos) and schema/uniqueness/privacy checks.
+- [ ] Review existing public documentation/history for legacy disclosure without rewriting history; coordinate owner-approved remediation.
 
-For each repository:
+## Phase 1 — Strategic product baseline
 
-- [ ] confirm lifecycle and owner
-- [ ] normalize description and topics
-- [ ] confirm default branch and branch protection
-- [ ] confirm README status and setup instructions
-- [ ] confirm security policy and license
-- [ ] confirm CI and release evidence
-- [ ] identify duplicate capability and migration dependencies
+Priority: `cvsz/z-platform`, `cvsz/zdash`, `cvsz/zworkforce`, `cvsz/zcoder`, `cvsz/zeaz-meta`, `ZeaZDev/.github`.
+
+- [ ] Confirm owner/lifecycle/roadmap, protected branch, CI/security/license/release metadata.
+- [ ] Verify current API/CLI/runtime interfaces, compatibility, versioned contracts and deployment boundaries.
+- [ ] Compare coding/agent toolchain (`cvsz/zc`, `cvsz/zai-coder`, `cvsz/aicoder`, `cvsz/zcodex`, `cvsz/zagents-generator`, `cvsz/zcoder`) before any consolidation.
+- [ ] Confirm pinned dashboard integration; propose versioned coding and workforce adapters instead of copying entire repositories.
 
 ## Phase 2 — Product-family decisions
 
-### AI coding and agent stack
+- [ ] Commerce, media and communication: capability matrix; maintain separate product contracts, generic SDKs and sensitive configuration.
+- [ ] Wallet/payment: declared ownership and data/key-management boundaries, provider requirements and independent security evidence.
+- [ ] Historical platform: migration inventory, source commit references, unique code/doc/release preservation and rollback; avoid disrupting active consumers.
+- [ ] One complete vertical slice per signed PR with repository-native tests and platform contract validation; no unreviewed production changes.
 
-Repositories: `zai-coder`, `aicoder`, `zcodex`, `zc`, `codex-universal`, `agent-harness-generator`, `zagents-generator`, `git-env-manager`, `GPTxCODEX-CONFIG`, `zsp-aitool`.
+## Phase 3 — Fork/reference and historical preservation
 
-- [ ] create a feature and architecture matrix
-- [ ] select source-of-truth boundaries
-- [ ] document compatibility targets
-- [ ] identify packages or services that belong in `z-platform`
-- [ ] create migration proposals before any consolidation
+- [ ] For each fork in catalog document upstream URL, revision, attribution/license, local divergence, update cadence and workflow safety.
+- [ ] Same-upstream default-branch comparisons in [portfolio](portfolio.md) are preliminary; verify all refs, releases, packages, open PRs/issues, unique patches and downstream references.
+- [ ] Review empty metadata candidates through full audit; size 0 does not establish deletability.
+- [ ] Archive candidates receive preserve-first proposals with verified backups and explicit separate owner approvals; no mutation from this catalog.
 
-### TikTok commerce
+## Phase 4 — Upgrade and hygiene
 
-Repositories: `tiktok-shop-sdk`, `tiktok-shop-bot`, `tiktokshop-php`.
-
-- [ ] distinguish SDK, bot/application, and legacy PHP client responsibilities
-- [ ] document credentials and webhook boundaries
-- [ ] select maintained SDK/API contracts
-
-### Messaging automation
-
-Repositories: `zLinebot`, `zLinebot-automos`, `zlttbots`, `zttlbots`.
-
-- [ ] identify duplicates and typo-derived names
-- [ ] select one product naming convention
-- [ ] document migration paths before rename or archive proposals
-
-### Traccar
-
-Repositories: `traccar`, `traccar-web`, `traccar-web-1`, mobile clients/managers, and `TraccarInstaller`.
-
-- [ ] identify upstream origins and revisions
-- [ ] identify unique local patches
-- [ ] select reference copies worth retaining
-- [ ] prepare explicit archive proposals for duplicates only after patch preservation
-
-### ClipBucket
-
-Repositories: `clipbucket`, `clipbucketv3`.
-
-- [ ] identify source-of-truth version
-- [ ] document upstream and local modifications
-- [ ] prepare migration or archive-review proposal
-
-## Phase 3 — Reference and fork hygiene
-
-For every `reference` repository:
-
-- [ ] add upstream URL and license
-- [ ] record pinned/tracked revision
-- [ ] document local patches and divergence
-- [ ] disable unreviewed workflows with write permissions or secrets
-- [ ] define update cadence
-- [ ] clarify whether issues and pull requests are accepted locally
-
-Initial queue:
-
-- `open-webui`
-- `vscode`
-- `ComfyUI`
-- `opencode`
-- `one-api`
-- `adk-python`
-- language documentation samples
-- Copilot/Claude/Gemini reference collections
-
-## Phase 4 — Historical and security-sensitive review
-
-- [ ] add a prominent research-only and safety notice where appropriate
-- [ ] scan for secrets, personal data, binaries, and unsupported dependencies
-- [ ] verify license and redistribution rights
-- [ ] identify unique historical value
-- [ ] prepare keep/private/archive/delete proposals separately
-
-`Mirai-Source-Code` must receive an explicit security and legitimate-purpose review before any other portfolio action.
-
-## Phase 5 — Issue, pull-request, and branch hygiene
-
-Per active repository:
-
-- [ ] triage open pull requests by ready / blocked / obsolete / superseded
-- [ ] resolve or convert stale PRs into tracked issues
-- [ ] label issues by type, priority, lifecycle, and product family
-- [ ] close duplicates with references
-- [ ] identify unmerged branches with unique commits
-- [ ] remove branches only after evidence review
-
-## Phase 6 — Approved changes
-
-Each destructive or externally visible change receives a dedicated issue containing:
-
-- repository and current lifecycle
-- evidence and dependency analysis
-- proposed action
-- migration and redirect plan
-- rollback or recovery plan
-- owner approval record
-
-Only then may a repository be renamed, archived, transferred, made private/public, or deleted.
+- [ ] Triage open PRs, stale branches, issues, releases and dependency updates; preserve unique history.
+- [ ] Audit supported dependency manifests; no unreviewed major upgrade or failing branch push.
+- [ ] Each eligible repository: green reviewed upgrade PR, unchanged result or documented blocker.
+- [ ] Verify postmerge CI and maintain private execution evidence.
 
 ## Definition of done
 
-- public catalog reflects the current visible portfolio
-- private catalog exists in a private control plane without leaking names publicly
-- every strategic repository has owner, lifecycle, purpose, CI, security, and release metadata
-- reference repositories declare upstream and divergence
-- duplicate families have approved source-of-truth decisions
-- archive candidates have separate explicit owner approvals
+Public catalog current and public-only; private evidence separate; strategic owner/lifecycle/product contracts and CI verified; forks documented; unique capabilities and consumers accounted for; migration/cleanup approved separately with backups; no unchecked destructive action; no claim production-ready solely from catalog/CI.
