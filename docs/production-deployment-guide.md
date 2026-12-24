@@ -7,6 +7,20 @@
 3. Sign every image with keyless Sigstore and publish provenance before ArgoCD is allowed to sync production.
 4. Apply database migrations through a single migration job that uses Vault-issued credentials with a 15-minute lease.
 
+### Manual GitHub Actions release gate
+
+การ push หรือ merge เข้า main และ pull request จะรัน Go test/vet/build, Trivy, SBOM และ Docker build เท่านั้น ไม่ publish image และไม่เริ่ม ArgoCD sync
+
+ผู้ปฏิบัติงานที่ได้รับอนุญาตต้องเลือก Run workflow ของ platform-ci จาก main ปัจจุบัน และระบุ target อย่างชัดเจน:
+
+| Target | การทำงาน |
+| --- | --- |
+| validate (ค่าเริ่มต้น) | ตรวจสอบเท่านั้น ไม่มี publish หรือ deploy |
+| publish | ตรวจสอบและ publish image เท่านั้น |
+| staging | ตรวจสอบ, publish และ deploy staging ผ่าน environment protection |
+| prod | ตรวจสอบ, publish, deploy staging สำเร็จ แล้วจึงขอ deploy prod ผ่าน environment protection |
+
+Manual run จาก branch อื่นจะตรวจสอบเท่านั้น งาน release บน main ทำงานทีละ run และตรวจว่า SHA ที่เลือกยังเป็น main ปัจจุบันก่อน publish/deploy; หาก main เปลี่ยนให้หยุดและตรวจสอบใหม่ ผู้ปฏิบัติงานยังต้องยืนยัน image provenance, GitOps revision และ promotion gates ข้างต้นก่อนการ deploy จริง การ merge หรือการที่ CI ผ่านไม่ได้รับรอง production readiness
 ## 2. Infrastructure rollout
 
 ```bash
