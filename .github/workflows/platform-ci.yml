@@ -3,18 +3,29 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Validate only, publish images, or promote through protected environments"
+        required: true
+        type: choice
+        default: validate
+        options: [validate, publish, staging, prod]
 permissions:
   contents: read
-  packages: write
-  id-token: write
+concurrency:
+  group: platform-ci-${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && 'manual-main' || github.run_id }}
+  cancel-in-progress: false
 jobs:
   test:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: platform } }
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-go@v5
-        with: { go-version-file: platform/go.mod }
+        with: { go-version: "1.27.5" }
       - run: go test ./...
       - run: go vet ./...
       - run: go build ./cmd/...
@@ -23,6 +34,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
@@ -41,6 +54,36 @@ jobs:
         service: [api-gateway,auth-service,wallet-service,payment-service,ledger-service,signer-service,automation-service,scheduler-service,event-bus,refactor-engine,agent-orchestrator,ci-intelligence,swap-engine,bot-service,affiliate-service,notification-service,audit-service,tss-signer]
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: platform/deploy/docker/Dockerfile
+          build-args: SERVICE=${{ matrix.service }}
+          push: false
+          tags: |
+            ghcr.io/cvsz/zeaz-meta/${{ matrix.service }}:${{ github.sha }}
+  publish-images:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && contains(fromJSON('["publish","staging","prod"]'), inputs.target)
+    needs: build-images
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      matrix:
+        service: [api-gateway,auth-service,wallet-service,payment-service,ledger-service,signer-service,automation-service,scheduler-service,event-bus,refactor-engine,agent-orchestrator,ci-intelligence,swap-engine,bot-service,affiliate-service,notification-service,audit-service,tss-signer]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify selected main commit is current
+        shell: bash
+        run: |
+          set -euo pipefail
+          current_main="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          test "$current_main" = "$GITHUB_SHA" || { echo "::error::Main changed; dispatch again from the current main commit"; exit 1; }
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
@@ -51,17 +94,25 @@ jobs:
           context: .
           file: platform/deploy/docker/Dockerfile
           build-args: SERVICE=${{ matrix.service }}
-          push: ${{ github.ref == 'refs/heads/main' }}
+          push: true
           tags: |
             ghcr.io/cvsz/zeaz-meta/${{ matrix.service }}:${{ github.sha }}
             ghcr.io/cvsz/zeaz-meta/${{ matrix.service }}:main
   deploy-staging:
-    if: github.ref == 'refs/heads/main'
-    needs: build-images
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && contains(fromJSON('["staging","prod"]'), inputs.target)
+    needs: publish-images
     runs-on: ubuntu-latest
     environment: staging
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify selected main commit is current
+        shell: bash
+        run: |
+          set -euo pipefail
+          current_main="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          test "$current_main" = "$GITHUB_SHA" || { echo "::error::Main changed; dispatch again from the current main commit"; exit 1; }
       - name: Install ArgoCD CLI
         run: curl -fsSL -o /usr/local/bin/argocd https://github.com/argoproj/argo-cd/releases/download/v2.11.4/argocd-linux-amd64 && chmod +x /usr/local/bin/argocd
       - name: Sync staging with canary rollout gates
@@ -71,12 +122,20 @@ jobs:
           ARGOCD_AUTH_TOKEN: ${{ secrets.ARGOCD_AUTH_TOKEN }}
         run: ./scripts/safe-deploy.sh
   deploy-prod:
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.target == 'prod'
     needs: deploy-staging
     runs-on: ubuntu-latest
     environment: prod
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify selected main commit is current
+        shell: bash
+        run: |
+          set -euo pipefail
+          current_main="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          test "$current_main" = "$GITHUB_SHA" || { echo "::error::Main changed; dispatch again from the current main commit"; exit 1; }
       - name: Install ArgoCD CLI
         run: curl -fsSL -o /usr/local/bin/argocd https://github.com/argoproj/argo-cd/releases/download/v2.11.4/argocd-linux-amd64 && chmod +x /usr/local/bin/argocd
       - name: Sync prod after environment approval
