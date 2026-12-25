@@ -1,6 +1,7 @@
-schema_version: 1
-snapshot_date: "2026-08-06"
-owner: cvsz
+schema_version: 2
+snapshot_date: "2026-12-25"
+catalog_source: config/github-portfolio.yaml
+scope: public-repositories-only
 policy:
   visibility_change_requires_explicit_owner_approval: true
   public_catalog_must_not_disclose_private_repository_names: true
@@ -26,155 +27,352 @@ visibility_classes:
     description: upstream fork, mirror, sample, or research dependency with attribution and divergence policy
   archive-or-quarantine-review:
     description: duplicated, historical, unsupported, unsafe, or unclear-purpose repository
-workstreams:
-  governance:
-    purpose: portfolio policy, inventory, lifecycle, and decision records
-    default_visibility: public-by-design
-    repositories:
-      - zeaz-meta
-  core-platform:
-    purpose: shared platform runtime and governed dashboard surface
-    default_visibility: public-after-review
-    repositories:
-      - z-platform
-      - zdash
-    private_components:
-      - production-overlays
-      - tenant-configuration
-      - secrets-and-account-structure
-      - incident-and-private-audit-data
-  ai-coding-and-agent-tooling:
-    purpose: cli, agents, providers, automation, harnesses, and developer environment tooling
-    default_visibility: public-after-review
-    repositories:
-      - zai-coder
-      - aicoder
-      - zcodex
-      - zc
-      - codex-universal
-      - agent-harness-generator
-      - zagents-generator
-      - git-env-manager
-      - GPTxCODEX-CONFIG
-      - zsp-aitool
-  reusable-sdks-and-libraries:
-    purpose: versioned clients, schemas, reusable integration code, and sanitized examples
-    default_visibility: public-by-design
-    repositories:
-      - tiktok-shop-sdk
-      - tiktokshop-php
-      - ABTPi18n
-      - openapi-builder
-      - SECGenerator
-  product-applications:
-    purpose: commercial or end-user products and product-specific business workflows
-    default_visibility: private-by-default
-    repositories:
-      - zytgen
-      - zveo
-      - zAcademy
-      - learnship
-      - my-virtual-office
-      - zsticker
-      - zGaming
-      - OmegaQuant
-      - zkbtrader
-      - zcino
-      - zeye
-      - ZeaZDev-Omega
-  account-automation-and-bots:
-    purpose: social, messaging, marketplace, merchant, webhook, and account automation
-    default_visibility: private-required
-    repositories:
-      - tiktok-shop-bot
-      - zLinebot
-      - zLinebot-automos
-      - zlttbots
-      - zttlbots
-  payments-wallets-and-identity:
-    purpose: payment, wallet, settlement, authentication, identity, and personal-data processing
-    default_visibility: private-required
-    repositories:
-      - zwallet
-      - zypto
-      - zvath
-      - class.truewallet.php
-      - passport-reader
-  infrastructure-and-production-operations:
-    purpose: cloud, dns, network, deployment, production configuration, backup, and recovery
-    default_visibility: private-required
-    repositories:
-      - zlms-prod
-      - wowza-server
-  upstream-and-reference:
-    purpose: upstream forks, mirrors, samples, and research dependencies
-    default_visibility: reference-public
-    repositories:
-      - open-webui
-      - vscode
-      - ComfyUI
-      - opencode
-      - one-api
-      - adk-python
-      - python-docs-samples
-      - nodejs-docs-samples
-      - golang-samples
-      - cloud-code-custom-samples-example
-      - awesome-copilot
-      - everything-claude-code
-      - everything-gemini-code
-      - free-claude-code
-  historical-duplicate-and-security-review:
-    purpose: preserve or retire historical, duplicated, unsupported, or security-sensitive source
-    default_visibility: archive-or-quarantine-review
-    repositories:
-      - THGirlclock
-      - phonegap-plugins
-      - traccar
-      - traccar-web
-      - traccar-web-1
-      - traccar-manager-android
-      - traccar-client-android
-      - traccar-client-ios
-      - traccar-manager-ios
-      - TraccarInstaller
-      - clipbucket
-      - clipbucketv3
-      - rathena
-      - openkore
-      - NEMO
-      - FluxCP
-      - CORA
-      - mssql-jdbc
-      - adminer
-      - Mirai-Source-Code
-      - rs-csv-importer
-      - vesta
-      - cars-for-sale-php-website
-priority_reviews:
-  immediate-private-review:
-    - zlms-prod
-    - tiktok-shop-bot
-    - zLinebot
-    - zLinebot-automos
-    - zlttbots
-    - zttlbots
-    - zwallet
-    - zypto
-    - zvath
-    - class.truewallet.php
-    - passport-reader
-  immediate-quarantine-review:
-    - Mirai-Source-Code
-  product-open-source-decision:
-    - zytgen
-    - zveo
-    - zAcademy
-    - learnship
-    - my-virtual-office
-    - zGaming
-    - OmegaQuant
-    - zkbtrader
+# Observed visibility is public for all rows. Recommended class is not a settings mutation.
+repositories:
+  - repository: "cvsz/ABTPi18n"
+    workstream: payments
+    observed_visibility: public
+    recommended_class: private-required
+  - repository: "cvsz/adk-python"
+    workstream: upstream-ai-tooling
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "cvsz/adminer"
+    workstream: upstream-other
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "cvsz/agent-harness-generator"
+    workstream: upstream-ai-tooling
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "cvsz/aicoder"
+    workstream: developer-tooling
+    observed_visibility: public
+    recommended_class: public-after-review
+  - repository: "cvsz/aioci-content-summary"
+    workstream: upstream-examples
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "cvsz/autodj"
+    workstream: media
+    observed_visibility: public
+    recommended_class: private-by-default
+  - repository: "cvsz/awesome-copilot"
+    workstream: upstream-ai-tooling
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "cvsz/build-hours"
+    workstream: upstream-ai-tooling
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "cvsz/cars-for-sale-php-website"
+    workstream: upstream-other
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "cvsz/cfc-bot-manager"
+    workstream: communication
+    observed_visibility: public
+    recommended_class: private-required
+  - repository: "cvsz/clipbucket"
+    workstream: historical-media
+    observed_visibility: public
+    recommended_class: archive-or-quarantine-review
+  - repository: "cvsz/clipbucketv3"
+    workstream: historical-media
+    observed_visibility: public
+    recommended_class: archive-or-quarantine-review
+  - repository: "cvsz/cloud-code-custom-samples-example"
+    workstream: upstream-examples
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "cvsz/codex-universal"
+    workstream: upstream-ai-tooling
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "cvsz/ComfyUI"
+    workstream: upstream-ai-tooling
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "cvsz/CORA"
+    workstream: historical-game
+    observed_visibility: public
+    recommended_class: archive-or-quarantine-review
+  - repository: "cvsz/everything-claude-code"
+    workstream: upstream-ai-tooling
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "cvsz/everything-gemini-code"
+    workstream: upstream-ai-tooling
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "cvsz/FluxCP"
+    workstream: historical-game
+    observed_visibility: public
+    recommended_class: archive-or-quarantine-review
+  - repository: "cvsz/free-claude-code"
+    workstream: upstream-ai-tooling
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "cvsz/git-env-manager"
+    workstream: upstream-ai-tooling
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "cvsz/golang-samples"
+    workstream: upstream-examples
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "cvsz/GPTxCODEX-CONFIG"
+    workstream: developer-tooling
+    observed_visibility: public
+    recommended_class: public-after-review
+  - repository: "cvsz/livescan"
+    workstream: unclassified
+    observed_visibility: public
+    recommended_class: archive-or-quarantine-review
+  - repository: "cvsz/mssql-jdbc"
+    workstream: upstream-other
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "cvsz/NEMO"
+    workstream: historical-game
+    observed_visibility: public
+    recommended_class: archive-or-quarantine-review
+  - repository: "cvsz/nodejs-docs-samples"
+    workstream: upstream-examples
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "cvsz/one-api"
+    workstream: upstream-ai-tooling
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "cvsz/open-webui"
+    workstream: upstream-ai-tooling
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "cvsz/openapi-builder"
+    workstream: developer-tooling
+    observed_visibility: public
+    recommended_class: public-after-review
+  - repository: "cvsz/opencode"
+    workstream: upstream-ai-tooling
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "cvsz/openkore"
+    workstream: historical-game
+    observed_visibility: public
+    recommended_class: archive-or-quarantine-review
+  - repository: "cvsz/phonegap-plugins"
+    workstream: upstream-other
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "cvsz/python-docs-samples"
+    workstream: upstream-examples
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "cvsz/rathena"
+    workstream: historical-game
+    observed_visibility: public
+    recommended_class: archive-or-quarantine-review
+  - repository: "cvsz/rs-csv-importer"
+    workstream: upstream-other
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "cvsz/SECGenerator"
+    workstream: developer-tooling
+    observed_visibility: public
+    recommended_class: public-after-review
+  - repository: "cvsz/tiktok-shop-sdk"
+    workstream: upstream-commerce
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "cvsz/tiktokshop-php"
+    workstream: upstream-commerce
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "cvsz/traccar"
+    workstream: historical-traccar
+    observed_visibility: public
+    recommended_class: archive-or-quarantine-review
+  - repository: "cvsz/traccar-client-android"
+    workstream: historical-traccar
+    observed_visibility: public
+    recommended_class: archive-or-quarantine-review
+  - repository: "cvsz/traccar-client-ios"
+    workstream: historical-traccar
+    observed_visibility: public
+    recommended_class: archive-or-quarantine-review
+  - repository: "cvsz/traccar-manager-android"
+    workstream: historical-traccar
+    observed_visibility: public
+    recommended_class: archive-or-quarantine-review
+  - repository: "cvsz/traccar-manager-ios"
+    workstream: historical-traccar
+    observed_visibility: public
+    recommended_class: archive-or-quarantine-review
+  - repository: "cvsz/traccar-web"
+    workstream: historical-traccar
+    observed_visibility: public
+    recommended_class: archive-or-quarantine-review
+  - repository: "cvsz/traccar-web-1"
+    workstream: historical-traccar
+    observed_visibility: public
+    recommended_class: archive-or-quarantine-review
+  - repository: "cvsz/TraccarInstaller"
+    workstream: historical-traccar
+    observed_visibility: public
+    recommended_class: archive-or-quarantine-review
+  - repository: "cvsz/vesta"
+    workstream: upstream-other
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "cvsz/vscode"
+    workstream: upstream-ai-tooling
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "cvsz/z-platform"
+    workstream: platform
+    observed_visibility: public
+    recommended_class: public-after-review
+  - repository: "cvsz/zagents-generator"
+    workstream: developer-tooling
+    observed_visibility: public
+    recommended_class: public-after-review
+  - repository: "cvsz/zai-coder"
+    workstream: developer-tooling
+    observed_visibility: public
+    recommended_class: public-after-review
+  - repository: "cvsz/zbugs"
+    workstream: commerce
+    observed_visibility: public
+    recommended_class: private-by-default
+  - repository: "cvsz/zc"
+    workstream: developer-tooling
+    observed_visibility: public
+    recommended_class: public-after-review
+  - repository: "cvsz/zchat"
+    workstream: communication
+    observed_visibility: public
+    recommended_class: private-required
+  - repository: "cvsz/zcoder"
+    workstream: developer-tooling
+    observed_visibility: public
+    recommended_class: public-after-review
+  - repository: "cvsz/zcodex"
+    workstream: developer-tooling
+    observed_visibility: public
+    recommended_class: public-after-review
+  - repository: "cvsz/zdash"
+    workstream: platform
+    observed_visibility: public
+    recommended_class: public-after-review
+  - repository: "cvsz/zeaz"
+    workstream: commerce
+    observed_visibility: public
+    recommended_class: private-by-default
+  - repository: "cvsz/zeaz-meta"
+    workstream: governance
+    observed_visibility: public
+    recommended_class: public-by-design
+  - repository: "cvsz/zeazchain"
+    workstream: payments
+    observed_visibility: public
+    recommended_class: private-required
+  - repository: "cvsz/zeazdev"
+    workstream: governance
+    observed_visibility: public
+    recommended_class: public-by-design
+  - repository: "cvsz/zgitcp"
+    workstream: developer-tooling
+    observed_visibility: public
+    recommended_class: public-after-review
+  - repository: "cvsz/zgpu"
+    workstream: ai-runtime
+    observed_visibility: public
+    recommended_class: public-after-review
+  - repository: "cvsz/zos"
+    workstream: security-operations
+    observed_visibility: public
+    recommended_class: public-after-review
+  - repository: "cvsz/zpay"
+    workstream: payments
+    observed_visibility: public
+    recommended_class: private-required
+  - repository: "cvsz/zpilot"
+    workstream: developer-tooling
+    observed_visibility: public
+    recommended_class: public-after-review
+  - repository: "cvsz/zSafeGuard"
+    workstream: security-operations
+    observed_visibility: public
+    recommended_class: public-after-review
+  - repository: "cvsz/zsp-aitool"
+    workstream: commerce
+    observed_visibility: public
+    recommended_class: private-by-default
+  - repository: "cvsz/zspin"
+    workstream: unclassified
+    observed_visibility: public
+    recommended_class: archive-or-quarantine-review
+  - repository: "cvsz/ztsaff"
+    workstream: commerce
+    observed_visibility: public
+    recommended_class: private-by-default
+  - repository: "cvsz/zttato-platform"
+    workstream: commerce
+    observed_visibility: public
+    recommended_class: private-by-default
+  - repository: "cvsz/zwallet"
+    workstream: payments
+    observed_visibility: public
+    recommended_class: private-required
+  - repository: "cvsz/zworkforce"
+    workstream: ai-runtime
+    observed_visibility: public
+    recommended_class: public-after-review
+  - repository: "ZeaZDev/.github"
+    workstream: governance
+    observed_visibility: public
+    recommended_class: public-by-design
+  - repository: "ZeaZDev/iOS-Reverse-Tools"
+    workstream: upstream-other
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "ZeaZDev/Microsoft-Activation-Scripts"
+    workstream: upstream-other
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "ZeaZDev/opencode"
+    workstream: upstream-ai-tooling
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "ZeaZDev/qwendbc"
+    workstream: communication
+    observed_visibility: public
+    recommended_class: private-required
+  - repository: "ZeaZDev/vscode"
+    workstream: upstream-ai-tooling
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "ZeaZDev/z-platform"
+    workstream: upstream-other
+    observed_visibility: public
+    recommended_class: reference-public
+  - repository: "ZeaZDev/ZeaClicker"
+    workstream: automation
+    observed_visibility: public
+    recommended_class: private-by-default
+  - repository: "ZeaZDev/ZeaZDev-Omega"
+    workstream: payments
+    observed_visibility: public
+    recommended_class: private-required
+  - repository: "ZeaZDev/zeazdev-repo"
+    workstream: governance
+    observed_visibility: public
+    recommended_class: public-by-design
+  - repository: "ZeaZDev/zeaztools"
+    workstream: governance
+    observed_visibility: public
+    recommended_class: archive-or-quarantine-review
 execution_order:
   - governance-and-core-protection
   - production-infrastructure-private-review
